@@ -1,5 +1,5 @@
 // Gioco offline. Cambia VERSIONE a ogni aggiornamento dei file.
-const VERSIONE = 'sbam-volley-01e5f756';
+const VERSIONE = 'sbam-volley-c9857b40';
 const FILE = ['./', 'index.html', 'manifest.webmanifest', 'icona-192.png', 'icona-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting()));

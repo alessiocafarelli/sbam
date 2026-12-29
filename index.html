@@ -29,6 +29,7 @@ textarea{font:14px/1.3 monospace;width:100%;border:3px solid var(--k);background
 .cap{left:2.5%;top:3.5%;max-width:62%}.cap.y{background:var(--r);color:#fff}
 .bb{border-radius:22px;max-width:43%}.bb.l{left:3%;bottom:22%}.bb.d{right:3%;bottom:22%}
 .bb.old{background:#d9d4c8;border-color:#6b6572;color:#4a4454}.fx,.fx:active{position:absolute;inset:0;width:100%;background:none;border:0;padding:0;color:var(--k)}.bb.g{left:3%;top:14%;max-width:47%;text-align:left;font-size:clamp(15px,6.6cqh,28px);padding:10px 16px}
+.sc{position:absolute;left:3%;bottom:4%;width:47%;display:grid;gap:6px}.sc p{margin:0;justify-self:start;background:var(--k);color:var(--c);padding:3px 9px;font-size:13px}.sc button{border-radius:22px;text-align:left;font-size:clamp(13px,4.9cqh,20px);padding:7px 14px}.bb.l.up{bottom:26%}
 .ft{position:absolute;left:3%;right:3%;bottom:4%;display:flex;gap:8px;justify-content:flex-end;align-items:stretch}.ft p{margin:0 auto 0 0;align-self:center;background:var(--c);border:2px solid var(--k);padding:4px 9px;font-size:13px}
 .bx{position:absolute;inset:5% 4%;background:var(--c);border:4px solid var(--k);padding:3%;display:flex;flex-direction:column;gap:8px;justify-content:center}.bx h2{margin:0;font-size:clamp(18px,8cqh,34px);line-height:1.05}.bx p{margin:0;font-weight:400}
 .al{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.al button{text-align:left;padding:5px 9px;min-height:50px}.al small{display:block;font-weight:400;font-size:13px}.al.q{grid-template-columns:repeat(4,1fr);gap:5px}.al.q button{font-size:13px;padding:4px 6px}.al.q small{font-size:12px}.ft small{font-weight:400;font-size:12px}
@@ -265,7 +266,7 @@ const PLS=[
  {n:'Volpe',rv:2,f:'fox',d:'Gli avversari faticano a leggerti',s:{v:0,h:4},l:["Ho fatto finta di sbagliare. Per ore.","Passala a me. O forse no."]},
  {n:'Piccione',rv:8,f:'bird',d:'Da seconda linea nessuno lo mura',s:{v:2,h:3},l:["Io volo. Voi saltellate.","Pagatemi in briciole."]}]];
 const avail=i=>PLS[i].map((p,k)=>k).filter(k=>PLS[i][k].rv===undefined||PLS[i][k].rv<SV.ch),who1=i=>avail(i).includes(SV.sq[i])?SV.sq[i]:0,mate=i=>PLS[i][who1(i)],has=r=>PLS.some((_,i)=>mate(i).rv===r),squad=()=>PLS.map((_,i)=>R1(mate(i).s)),recr=r=>{for(const s of PLS)for(const p of s)if(p.rv===r)return p};
-let fld='',wind=0,sn=5,arb=0,eaten=0,eatAt=-1,gagAt=-1,ang=0,ob=null,ban=-1,ops=0;
+let eff='',fld='',wind=0,sn=5,arb=0,eaten=0,eatAt=-1,gagAt=-1,ang=0,ob=null,ban=-1,ops=0;
 const tilt=()=>fld=='nave'?Math.sin(gt*.75):0;
 /* ---------- testi dei campi ---------- */
 const TXT={mare:MARE,
@@ -328,7 +329,7 @@ const say=(s,f)=>{const on=s&&(f||mode=='tr'||(!SV.tr&&ch==0&&nPts<4));msg.hidde
 const rnd=n=>Math.floor(Math.random()*n),pick=w=>{let t=Math.random()*(w[0]+w[1]+w[2]);for(let i=0;i<3;i++)if((t-=w[i])<0)return i;return 0};
 const ctl=on=>{jy.hidden=ab.hidden=pz.hidden=!on;if(!on){msg.hidden=true;sx=0;kset()}};
 const aim=()=>sx>.35?0:sx<-.35?2:1,aimS=()=>sx>.35?1:sx<-.35?2:0,up=k=>SV.up[k]|0;
-function setup(r){const L=LV[SV.lv];R=RV[r];const f=[0,1,2,2,3,4,3,3,3.5,4,4,4.5][r];D={...L,ok2:L.ok2-.045*f,ok1:L.ok1-.05*f,ta:L.ta+.03*f,dig:L.dig-.015*f,run:L.run*(1+.09*up('sca'))*(RV[r].fd=='mare'?.86:1)*(has(9)?1.08:1),r2:L.r2+9*up('gin'),r1:L.r1+2*up('gin'),pw:L.pw+.02*up('pol'),bw:.17+.05*up('sal'),bp:.12*up('sal'),fa:.5-.16*up('occ')};if(has(6)){D.r2+=10;D.r1+=4}if(has(2))D.cov*=.5;if(has(1))D.bp+=.2;sn=has(5)?4:5;if(has(0))R={...R,err:R.err+.04}}
+function setup(r){const L=LV[SV.lv];R=RV[r];const f=[0,1,2,2,3,4,3,3,3.5,4,4,4.5][r];D={...L,ok2:L.ok2-.045*f,ok1:L.ok1-.05*f,ta:L.ta+.03*f,dig:L.dig-.015*f,run:L.run*(1+.09*up('sca'))*(RV[r].fd=='mare'?.86:1)*(has(9)?1.08:1),r2:L.r2+9*up('gin'),r1:L.r1+2*up('gin'),pw:L.pw+.02*up('pol'),bw:.17+.05*up('sal'),bp:.12*up('sal'),fa:.5-.16*up('occ')};if(has(6)){D.r2+=10;D.r1+=4}if(has(2))D.cov*=.5;if(has(1))D.bp+=.2;sn=has(5)?4:5;if(eff=='p')R={...R,err:R.err+.06,dur:R.dur*.95};if(has(0))R={...R,err:R.err+.04}}
 const go=(a,kind,tm,b,dur,pk,x={})=>{const s=ev=='TURBO'?.84:1;seg={a,b,kind,tm,dur:dur*s,pk,t0:gt,end:gt+dur*s,...x};tap=null;early=0;if(kind=='rec'&&!tm){near0(b[0]);rcv=cp}else buf=0};
 const ball=()=>{if(!seg)return[320,60];let k=(gt-seg.t0)/seg.dur;if(st=='trw')k=Math.min(1,k);let x=seg.a[0]+(seg.b[0]-seg.a[0])*k,y=seg.a[1]+(seg.b[1]-seg.a[1])*k-4*seg.pk*k*(1-k);if(seg.wob&&k<1)y+=Math.sin(k*18)*6*(1-k);if(effect=='TORNADO'&&spike){x+=Math.cos(gt*40)*9;y+=Math.sin(gt*40)*9}return[x,Math.min(F-4,y)]};
 const word=(s,x,y,c=4)=>pop.push({s,x,y,c,t:0});
@@ -377,7 +378,7 @@ style();if(ang){R={...R,dur:R.dur*.86};ang=0;word('OFFESA!',cam+208,70,1)}if(nPt
 let evAt=-1;
 const line1=k=>fld&&TXT[fld][k]&&Math.random()<.6?draw1(fld+k,TXT[fld][k]):draw1('c'+k,COMM[k]||GAG[k]);
 /* ---------- partita ---------- */
-function match(m,c){mode=m;ch=c;score=[0,0];nPts=0;hist=[];ev='';srv=0;evAt=-1;seg=null;pop=[];spike=0;effect='';toP=RV[c].to||7;fld=RV[c].fd||'';team=[squad(),theirs[c]];setup(c);en=Math.min(4,up('fas')+(has(7)?1:0));arb=eaten=ang=0;eatAt=gagAt=-1;ban=-1;ob=null;
+function match(m,c){if(m=='st'&&SV.mid&&SV.mid.ch==c)eff=SV.mid.eff=='p'?'p':'';mode=m;ch=c;score=[0,0];nPts=0;hist=[];ev='';srv=0;evAt=-1;seg=null;pop=[];spike=0;effect='';toP=RV[c].to||7;fld=RV[c].fd||'';team=[squad(),theirs[c]];setup(c);en=Math.min(4,up('fas')+(has(7)?1:0)+(eff=='i'?1:0));arb=eaten=ang=0;eatAt=gagAt=-1;ban=-1;ob=null;
 if(m=='st'&&SV.mid&&SV.mid.ch==c){score=SV.mid.score.slice(0,2).map(v=>v|0);en=+SV.mid.en||0;srv=SV.mid.srv?1:0;nPts=SV.mid.nPts|0;eaten=SV.mid.eat|0;arb=SV.mid.arb|0;evAt=gagAt=eatAt=nPts}
 cz='';wind=0;ui.innerHTML='';ctl(1);style();serve()}
 function style(){if(RV[ch].mix){const s=STY[(nPts>>1)%4],q=RV[s[0]];setup(5);R={...R,...{fe:q.fe,sp:q.sp,fr:q.fr,sw:q.sw,blk:q.blk,at:q.at,dur:(q.dur+R.dur)/2}};if(RV[ch].eat)R={...R,dur:RV[ch].dur,fe:Math.max(RV[ch].fe,q.fe),sp:RV[ch].sp};if(RV[ch].eat)D.off+=10;if(nPts%2==0)word('STILE '+s[1]+'!',cam+208,70,1)}}
@@ -386,7 +387,7 @@ if(srv){const k=rnd(3);seg=null;go([612,92],'rec',0,[[85,150,250][k]+rnd(30)-15,
 else{go([52,126],'srv',0,[54,84],1.25,26);say('Battuta: avanti lunga, indietro corta. Colpisci a tempo.')}}
 function point(w,s){if(mode=='tr')return trEv(0);
 if(w&&has(10)&&!arb){arb=1;st='point';stT=0;big='DA RIFARE!';ev='';say('L\'Arbitro annulla. Era distratto, ma con autorità.',1);snd(1500,.3,.1);return}if(w&&has(11))en=Math.min(5,en+1);const v=ev=='DOPPIO'?2:1;score[w]=Math.min(toP,score[w]+v);nPts++;srv=w;st='point';stT=0;big=s;ev='';{const g=s=='FUORI!'?'out':s=='VIETATO!'?'ban':s=='DI SOTTO!'?'giu':w?(cz=='far'?'far':'no'):SUP.includes(cz)?'SUP':COMM[cz]&&cz!='far'?cz:'ok';if(Math.max(...score)<toP)say(line1(g),1);cz=''}snd(w?160:520,.35);if(!w)setTimeout(()=>snd(780,.3),140);
-if(mode=='st'){const over=Math.max(...score)>=toP;SV.mid=over?null:{ch,score:score.slice(),en,srv,nPts,eat:eaten,arb};if(over&&!w&&ch==SV.ch){SV.ch++;if(SV.ch==6)SV.won=1;if(SV.ch==12)SV.won=2;if(SV.ch!=6&&SV.ch<12){const k=Object.keys(UP).filter(q=>up(q)<2).sort(()=>Math.random()-.5);SV.offer=k.length?k.slice(0,3):null}}save()}}
+if(mode=='st'){const over=Math.max(...score)>=toP;SV.mid=over?null:{ch,score:score.slice(),en,srv,nPts,eat:eaten,arb,eff};if(over&&!w&&ch==SV.ch){SV.ch++;if(SV.ch==6)SV.won=1;if(SV.ch==12)SV.won=2;if(SV.ch!=6&&SV.ch<12){const k=Object.keys(UP).filter(q=>up(q)<2).sort(()=>Math.random()-.5);SV.offer=k.length?k.slice(0,3):null}}save()}}
 const addE=n=>{const o=en;en=Math.min(5,en+n);if(o<sn&&en>=sn){word('SUPER!',cam+60,60);snd(900,.3)}};
 function cover(){const f=[0,0,0];hist.slice(-4).forEach(h=>f[h]++);const m=f.indexOf(Math.max(...f));let o=pick(R.fr);if(hist.length>1&&o==m&&f[m]>1&&Math.random()<D.cov)o=(m+1+rnd(2))%3;if(o==ban)o=(o+1+rnd(2))%3;return o}
 function toSet(b,tm){go(b,'set',tm,[mx(tm,264),84],tm?1:1.15,40);free=[null,null];tell=null;if(!tm)say('L\'alzatore la dà a un compagno: avanti veloce, fermo alta, indietro seconda linea.')}
@@ -419,7 +420,7 @@ const TR=[()=>{srv=1;serve();say('1 di 5. Col pollice sinistro porta il giocator
 ()=>{rcv=0;toSpk([264,84],0,trN%2?2:0);seg.sw=0;say(D.auto?'3 di 5. Salta quando il cerchio si chiude, poi mira dove non c\'è nessuno.':'3 di 5. Corri nel cerchio, salta quando si chiude, poi mira dove non c\'è nessuno.')},
 ()=>{toSpk([376,84],1,0);feint=0;say('4 di 5. Difesa: il fumetto dice dove tirano, vai lì. Colpisci mentre schiacciano per murare.')},
 ()=>{srv=0;serve();say('5 di 5. Battuta: avanti lunga, fermo centro, indietro corta. Colpo a tempo = più forte.')}];
-function train(){mode='tr';fld='';wind=0;ban=-1;ob=null;eaten=0;ch=0;trS=trN=0;score=[0,0];en=0;hist=[];ev='';nPts=0;pop=[];team=[squad(),theirs[0]];setup(0);ui.innerHTML='';ctl(1);trStart()}
+function train(){eff='';mode='tr';fld='';wind=0;ban=-1;ob=null;eaten=0;ch=0;trS=trN=0;score=[0,0];en=0;hist=[];ev='';nPts=0;pop=[];team=[squad(),theirs[0]];setup(0);ui.innerHTML='';ctl(1);trStart()}
 function trStart(){last=[{},{}];free=[null,null];spike=0;effect='';jc=blk=dv=-9;st='play';rally=0;TR[trS]()}
 function trEv(ok){st='trw';stT=0;trGo=ok;word(ok?'BRAVO!':'RIPROVA!',cam+208,96,ok?4:1);snd(ok?660:180,.25);if(ok&&++trN>=2){trN=0;trS++}}
 /* ---------- passo di gioco ---------- */
@@ -520,18 +521,108 @@ const code=()=>'SBAM1.'+btoa(unescape(encodeURIComponent(JSON.stringify(SV))));
 function dati(m=''){show('menu',menuArt(),`<div class="bx"><h2>Salvataggio</h2><p>Per spostare la storia: copia il codice qui, incollalo nell'altra copia del gioco e premi Carica.</p><textarea id="cod" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Codice di salvataggio" placeholder="Incolla qui il codice"></textarea><p id="esito" aria-live="polite">${m}</p><div class="rw">${bt('copia','Copia il mio codice','p')}${bt('carica','Carica')}${bt('menu','Menu')}</div></div>`)}
 function copia(){const t=document.getElementById('cod'),e=document.getElementById('esito');t.value=code();t.focus();t.select();const no=()=>{e.textContent='Copia a mano il codice qui sopra.'};try{navigator.clipboard.writeText(t.value).then(()=>{e.textContent='Codice copiato.'},()=>{let k=false;try{k=document.execCommand('copy')}catch(_){ }k?e.textContent='Codice copiato.':no()})}catch(_){no()}}
 function carica(){const e=document.getElementById('esito'),v=document.getElementById('cod').value.trim();try{if(!v.startsWith('SBAM1.'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(6)))));if(!d||typeof d!='object'||d.v!==1)throw 0;SV=norm(d);pend=null;save();e.textContent='Caricato: '+(SV.ch>=RV.length?'storia finita.':'sei all\'albo '+(SV.ch+1)+'.')}catch(_){e.textContent='Codice non valido. Il tuo salvataggio non è cambiato.'}}
+/* ---------- risposte a scelta: provocazione | punge | replica | spiazza | replica ---------- */
+const QA=[
+{s:["Noi giochiamo per divertirci. Tu che scusa hai?|La stessa. Guardarvi mi diverte molto.|L'ho capita a metà e mi offendo lo stesso!|Nessuna. Mi ci hanno portato.|Anche noi! Dal parcheggio!",
+"Il mister dice che siamo una sorpresa.|Anche la grandine è una sorpresa.|Glielo dico! Appena troviamo un mister!|Lo dice anche il mio dentista.|E poi fa male, vero?",
+"Attento: abbiamo letto metà del regolamento.|Quella con le figure?|Era la più difficile!|Allora ne sapete più dell'arbitro.|Grazie! Cosa vuol dire?"],
+w:["Abbiamo perso, ma con molta generosità.|Generosissimi. Vi mando la ricevuta.|In tre copie, grazie.|Siete migliorati: perdete più in fretta.|Cronometrato! È un record!",
+"Però ci siamo divertiti. Conta, no?|Certo. Nella colonna degli zeri.|È la nostra colonna preferita!|Tantissimo. Solo non sul tabellone.|Lo sapevo che era rotto."],
+l:["Abbiamo vinto! Ricontrolliamo!|Controllate anche se ero sveglio.|Abbiamo controllato. Dormivi.|Ho perso contro chi ha le scarpe al contrario.|Così siamo veloci anche all'indietro!",
+"Vuoi un autografo? Il primo è gratis.|Firma qui, sulla mia dignità.|È piccola. Metto le iniziali.|Basta che sappiate scrivere.|Certo! Quasi tutte le lettere!"]},
+{s:["Ah, sei tu. Pensavo fosse arrivato qualcuno.|Tranquillo. I muri li salutano solo i cani.|Questa la paghi in mattoni!|Continua pure. Parlare coi muri mi rilassa.|Davvero? Di solito nessuno mi ascolta.",
+"Hai prenotato? Il primo posto libero è a marzo.|Entro dalla crepa che hai in fronte.|È una ruga! D'espressione!|Va bene. Intanto ti appendo un quadro.|Dritto, almeno. Ci tengo.",
+"Mi hanno tirato di tutto. Anche complimenti.|Quelli avranno sbagliato mira.|Rimbalzano anche quelli!|Strano. Io avevo portato dei fiori.|Per me? Mettili lì. Vicino al citofono."],
+w:["Hai vinto. Contento? Io no, ma chi me lo chiede.|Per essere un muro, sei crollato benissimo.|Era una demolizione controllata.|Bella partita. Ti mando un imbianchino.|Bianco sporco, grazie. Come questo punteggio.",
+"Un mattone fuori posto. Tutto qui.|Uno? Sei un cantiere.|Lavori in corso. Da sempre.|Ti regalo lo stucco. Tanto stucco.|Quanto tanto? Ah."],
+l:["L'uscita è di là. Quella sì che è aperta.|Torno domani. Ho già noleggiato la ruspa.|Portala. La parcheggio io.|Ho perso contro l'edilizia. Capita.|Capita a tutti. A te un po' di più.",
+"Ci hai sbattuto contro sette volte. Le ho contate.|Cercavo il campanello.|È rotto. Come il tuo gioco.|Volevo essere sicuro che fossi un muro.|Dubbio legittimo. Risposta dolorosa."]},
+{s:["Ti dico subito dove tiro. Ti fidi?|Come di un oroscopo scritto da te.|Oggi prevede lacrime. Tue!|Ciecamente. Infatti chiudo gli occhi.|Così mi togli tutto il divertimento.",
+"Ho tre piani. Due sono finti.|E il terzo è in affitto.|Con vista sulla tua sconfitta!|Io zero. Vediamo chi si confonde prima.|Zero? È una trappola. È una trappola?",
+"Dicono che sono furba. Lo dico io, veramente.|E chi ti sente fa finta di crederci.|Le finte qui le faccio io!|Modesta, anche. Un pacchetto completo.|Con il fiocco. Finto."],
+w:["Ho perso? È quello che volevo farti credere.|Bravissima. Ci crede anche il tabellone.|L'avevo corrotto. Male, a quanto pare.|Allora fingi di stringermi la mano.|Fatto. Dov'è il tuo orologio?",
+"Era una prova. La vera me arriva domani.|Dille di portare una scusa migliore.|Ne ho un armadio. Questa era in saldo.|Salutamela. Sembra più simpatica.|Lo è. Per questo non viene mai."],
+l:["Hai creduto a ogni finta. Anche a quelle per sbaglio.|Volevo farti sentire speciale.|Funziona. Rifallo domani.|Almeno tu sapevi dove tiravi?|Mai. È il segreto.",
+"Vuoi un consiglio sincero?|Da te? Preferisco chiedere al piccione.|Ha detto di smettere. Anche lui.|Volentieri. Così so cosa non fare.|Ecco, vedi? Stai imparando."]},
+{s:["Tiro così forte che la palla chiede la pensione.|Con quella mira, chiede anche un navigatore.|La mira è per chi non ha forza!|Beata lei. Io non la vedrò mai.|Che tristezza. Ti tiro piano. No, scherzavo.",
+"Ho rotto tre reti e un frigorifero.|E il silenzio, purtroppo.|COSA? NON SENTO! STAVO TIRANDO!|Il frigorifero giocava bene?|Meglio di molti. Un tipo freddo.",
+"Non sono arrabbiato. È la mia faccia.|Allora ha ragione lei.|ADESSO sono arrabbiato!|La mia fa ridere. Siamo pari.|È vero. Mi hai rovinato la grinta."],
+w:["Ho tirato fortissimo. Dove, è un dettaglio.|Un dettaglio nel giardino dei vicini.|Bel giardino. Era.|Il soffitto ti ringrazia per le visite.|Gentile. Di solito si lamenta.",
+"Ho finito le munizioni.|Erano finite già sullo zero a zero.|Ecco cos'era quel click.|Ti resta il rumore. È la parte migliore.|Boom. Grazie. Ne avevo bisogno."],
+l:["La palla è ancora calda. Vuoi toccarla?|L'ho già toccata. Con la faccia.|Bel suono. Quasi musicale.|No grazie, ho già cenato.|Peccato. Era al punto giusto.",
+"Hai il marchio del pallone in fronte.|Almeno una firma leggibile l'hai fatta.|È al contrario. Ma si legge.|Lo vendo come arte moderna.|Titolo: \"Non l'ho visto arrivare\"."]},
+{s:["Chi di noi due è la più forte?|Quella che oggi è rimasta a casa.|Siamo venute tutte e due! Vero?|Quella che non ha fatto la domanda.|Ah! Lo dicevo io. Cioè, lei.",
+"Ci capiamo al volo, senza parlare.|Finalmente una buona notizia.|Per dispetto parliamo il doppio!|Fatelo anche con me. Soprattutto il \"senza\".|Telepatia attiva. Ci stai prendendo in giro?",
+"Una di noi ha studiato il tuo gioco.|E l'altra ha copiato. Male.|Si chiama lavoro di squadra!|Due minuti ben spesi.|Uno e mezzo. C'era la pubblicità."],
+w:["Ha perso lei.|Ha perso anche lei. Fate prima a sommare.|Due sconfitte? Allora valiamo doppio.|Condoglianze a tutte e due.|Dividiamo. Come il conto al bar.",
+"Vogliamo la rivincita. Una a testa.|Comodo: due sconfitte al prezzo di una.|Le offerte non si rifiutano.|Volentieri. Portate anche una che gioca.|Chiediamo a mamma se ce n'è una terza."],
+l:["Ti ha battuto lei. Anzi, io. Anzi, noi.|Decidetevi. Io ho perso una volta sola.|Due, se ci conti bene.|Vedevo doppio. Adesso so perché.|No, quella era la botta in testa.",
+"Firmiamo noi il referto?|Basta che sappiate chi siete.|Scriviamo \"loro\". Va sempre bene.|Con una croce, come i pirati.|X e X. Perfetto: uguali."]},
+{s:["Inchinati. È nel regolamento. L'ho aggiunto io.|Mi piego solo per allacciarmi le scarpe.|Vale lo stesso! Mettetelo a verbale!|Prima tu, che sei più in alto.|Bel tentativo. Pesa tre chili.",
+"Di solito chi mi sfida si allena.|Di solito chi vince non lo racconta.|Io lo faccio anche scolpire!|Io improvviso. Come i tuoi capelli.|Quaranta minuti di improvvisazione, grazie.",
+"Ti concedo un'ultima parola.|Parrucca.|È una CORONA!|Merenda?|Dopo. Non tentarmi."],
+w:["Ho abdicato. È diverso da perdere.|Certo. Hai abdicato nove volte.|Con eleganza. Tutte e nove.|Lascia la corona, tieni la scusa.|La scusa mi dona di più.",
+"La storia la scrivono i vincitori.|Allora ti metto in una nota.|Almeno in grassetto.|Passami la penna. E la sedia.|La sedia no. È un trono pieghevole."],
+l:["Applaudi pure. Aspetto.|Ho le mani occupate a coprirmi gli occhi.|L'emozione. Succede a molti.|Clap. È tutto quello che ho.|Lo faccio incorniciare.",
+"Un giorno dirai: ho perso contro la Corona.|L'ho detto. Mi hanno chiesto \"chi?\".|Metterò un cartello. Più grande.|Lo metto nel curriculum. Tra gli incidenti.|Voce: esperienze formative."]},
+{s:["Prima regola: non affogare nel punteggio.|Seconda: non specchiarsi negli occhiali altrui.|È prevenzione! Dei riflessi!|Ho i braccioli. Posso giocare?|Modello giusto. Sei in regola.",
+"Siamo qui per la vostra sicurezza.|Allora restate seduti. È più sicuro.|Adesso fischio. Fortissimo!|Che bello. E chi salva voi?|Ehm. C'è un turno. Domani.",
+"La sabbia è pettinata. Non calpestarla.|Come i tuoi addominali. Disegnati.|Sono disegnati BENISSIMO!|E la palla dove cade, in un vaso?|Nell'angolo. Chiedendo permesso."],
+w:["Ci siamo fermati per un'emergenza.|L'emergenza eravate voi.|Infatti siamo intervenuti tardi.|Un gelato che si scioglieva?|Pistacchio. Non ce l'ha fatta.",
+"Bandiera rossa! Partita sospesa!|Dopo l'ultimo punto? Che riflessi.|Allenati sulle meduse.|Ah no, è il vostro colorito.|La crema è finita a giugno."],
+l:["Ti abbiamo visto in difficoltà. Abbiamo salutato.|Pensavo fosse un salvataggio.|Era un ciao. Molto professionale.|Grazie. Il ricordo mi scalda.|Quello è il sole. Copriti.",
+"Vuoi la respirazione artificiale?|Preferisco la sconfitta naturale.|Quella l'abbiamo già fornita.|No, ma un ombrellone sì.|Prima fila? C'è la lista dal sessantadue."]},
+{s:["Il menù di oggi: tu, ben cotto.|E per contorno le vostre scuse. Unte.|Le scuse sono fritte! Al momento!|Tavolo per sei. Siamo allergici a perdere.|Segno. Possono esserci tracce di sconfitta.",
+"Facciamo in fretta: alle otto c'è il liscio.|Tranquilli, perderete per le sette e mezza.|Allora c'è tempo anche per offenderci!|Tenetemi un valzer.|Bene. Manca sempre un cavaliere.",
+"Chi perde lava le pentole.|Vedo che avete già il grembiule.|È la divisa UFFICIALE!|Quante pentole, per curiosità?|Quattrocento. E un tegame che non nominiamo."],
+w:["Abbiamo perso, ma finito le porzioni.|Anche i punti, mi pare.|Quelli erano esauriti già a pranzo.|Mi incartate la vittoria? La porto via.|Stagnola o cartone?",
+"Il pubblico era distratto dallo gnocco fritto.|Più croccante della vostra difesa.|E meno vuoto dentro. Ahi.|Onestamente, lo ero anch'io.|Siediti. Te lo sei guadagnato."],
+l:["Numero quarantadue! Una sconfitta da asporto!|Senza cipolla, se si può.|È già dentro. Per quello piangi.|Mettetela sul conto.|Il conto è lungo. Come la fila.",
+"Le pentole sono di là. La spugna pure.|Magari gioco meglio con la spugna.|Peggio è difficile.|Comincio dal tegame?|Quello no. Ha vinto due edizioni."]},
+{s:["Bella divisa. L'hai rubata a uno spaventapasseri?|Sì. E infatti stai già tremando.|Tremo di fame. È diverso!|Me l'ha prestata lui. Con affetto.|Avete lo stesso gioco di gambe.",
+"Quando hai finito di perdere, lascia le briciole.|Le briciole sono il tuo punteggio.|Cugini! Questo fa lo spiritoso!|Pane bianco o integrale?|Integrale. Ma tra noi non cambia niente.",
+"Da quassù sembri quasi un giocatore.|E tu quasi un'aquila. Quasi un pollo, dai.|Zio Carlo non si tocca!|Tu invece sembri proprio un piccione.|Grazie. Mi alleno tutti i giorni."],
+w:["Ho perso. Però dall'alto sembrava un pareggio.|La prossima volta vola basso.|Battuta vecchia. Come questo cornicione.|Ti offro un panino. Senza ripieno.|È la sconfitta più buona della mia vita.",
+"Mi ritiro sul cornicione a riflettere.|Riflettere? Oggi tutte novità.|Infatti mi gira la testa. Di lato.|Copriti. Lassù tira aria di sconfitta.|Ho le piume. E ho freddo lo stesso."],
+l:["Ti ho battuto e non ho neanche le mani. Pensaci.|Ci penso. E chiamo il gatto del terzo piano.|Romeo? È il nostro allenatore.|Complimenti. Ora scendi dalla mia macchina.|Mai. È il nostro trofeo.",
+"Noi piccioni non dimentichiamo.|Io invece ci sto già provando.|Te lo ricordiamo noi. Alle cinque di mattina.|Quelli non erano gli elefanti?|Ah. Allora di cosa parlavamo?"]},
+{s:["Il mare è pieno di gente che ci ha sfidato.|A nuoto? Per allontanarsi da voi?|Era una ritirata strategica! La loro!|E il bar è pieno di gente che vi aspetta.|Allora sbrighiamoci. C'è l'aperitivo.",
+"Capitano da vent'anni. Mai sbagliato rotta.|È un traghetto. Fa avanti e indietro.|Ed è l'indietro il difficile!|E oggi dove andiamo?|Di là. Poi di qua. Tienilo per te.",
+"Ti batto anche con una gamba sola.|Quale? Inciampano tutte e due.|È il PONTE che inciampa!|Ma le hai buone tutte e due.|Shh. Mi rovini l'atmosfera."],
+w:["Affondati. Con dignità.|La dignità galleggiava laggiù.|Ecco dov'era. Qualcuno la ripeschi.|Suono la campana?|Due colpi. Uno è per il bar.",
+"Il tesoro è tuo: dieci centesimi.|Vale più della vostra difesa.|Infatti la difesa era in prestito.|Li investo in una bussola. Per voi.|Finalmente. La vecchia indicava il bar."],
+l:["Passerella! Cinque passi e tuffo.|Al terzo mi fermo al bar.|Allora offri tu. È la legge del mare.|Ma è la rampa delle macchine.|Attento alla station wagon.",
+"Diario di bordo: nemico battuto, mare mosso.|Aggiungi: pavimento complice.|Il pavimento era pagato.|Aggiungi: nemico con la nausea.|Di quella ne abbiamo per tutti."]},
+{s:["Prima di iniziare: hai già torto.|E tu hai già sonno. Siamo pari.|Ammonito per diagnosi!|Comodo. Così non devo discutere.|Discutere era la parte bella. Peccato.",
+"Sono neutrale. Tifo per me da tutti i lati.|Una minoranza rumorosa.|Fischio quando voglio! FIIII!|Posso tifare per te anch'io?|Vietato. Anzi no. Anzi, mi commuovo.",
+"La regola nuova è semplice: perdi.|È scritta a mano. Con la biro verde.|La verde è UFFICIALE!|Posso averne una copia?|È sotto il tavolo che balla. Non toccarla."],
+w:["Punteggio valido. Purtroppo so contare.|Una scoperta recente?|Arrivo fino a sette. Poi chiudo gli occhi.|Vuoi rivedere l'azione?|Solo se cambia il finale.",
+"Mi autoespello. Due giornate.|Solo due? Hai corrotto l'arbitro.|Costa pochissimo.|Ci mancherai. Il fischietto meno.|Lo tengo. Ci dormo meglio."],
+l:["Vittoria mia, all'unanimità. Votavo solo io.|Chiedo il riconteggio delle palpebre.|Due. Chiuse. Regolari.|Elezioni combattute, immagino.|Fino all'ultimo cuscino.",
+"Puoi fare ricorso. Il modulo non esiste.|Perfetto, lo compilo subito.|In stampatello. E in silenzio.|A chi lo spedisco?|A me. Così lo boccio e la giornata svolta."]},
+{s:["Giochi vestito così? Contento tu.|Nonna, tu sei in ciabatte.|E con queste prendo la mira. Ricordi?|La canottiera è sotto. Giuro.|Bravo. Allora ti batto con affetto.",
+"Ho già apparecchiato per festeggiare. Me.|Apparecchia anche per la mia vittoria.|Quanta fretta. Come col brodo bollente.|Basta che ci sia il dolce.|C'è. Se perdi, due fette.",
+"Ti ho fatto un maglione. C'è scritto: secondo.|Perfetto. Che taglia porti?|Quella di chi non risponde alla nonna!|Punge, almeno?|Come la verità."],
+w:["Hai vinto. E tua nonna è qui, per terra.|Nonna, sei in piedi.|Dentro, sono per terra.|Però il secondo posto è tuo.|Il secondo è l'arrosto. Siediti.",
+"E adesso chi le mangia, dodici porzioni?|La squadra che hai lasciato a digiuno.|Che lingua. Da chi avrà preso?|Io. Ma piano, che ho vinto.|Chi vince fa il bis. È la regola."],
+l:["Ho giocato con la borsa in mano. Per dire.|La borsa era fallo!|La borsa era piena. Di medaglie.|Ho perso anche l'appetito.|Questa sì che è grave. Chiamo il dottore.",
+"Non piangere. Cioè, piangi, ma mangiando.|Non piango. È la cipolla della sconfitta.|L'ho tritata io. Fine fine.|La prossima la giochiamo a carte?|Baro anche lì. Ma con amore."]}];
+let tk='s',tq=null;
+function parla(i,k){ch=i;tk=k;if(k=='s')eff='';tq=draw1('qa'+i+k,QA[i][k]).split('|');const r=RV[i],s=score.join(' a ');
+show('page',pageArt(i,k=='w'?1:0),`<p class="cap ${k=='l'?'':'y'}">${k=='s'?r.n+'. '+r.t+'. Si arriva a '+(r.to||7)+'.':(k=='w'?'Vinto ':'Perso ')+s+'.'}</p><p class="bb d">${tq[0]}</p><div class="sc"><p>Rispondi:</p>${bt('ris1',tq[1])}${bt('ris2',tq[3])}</div>`)}
+function risp(n){const p=n==1,w=tk=='w',r=RV[ch],story=mode=='st'&&w;if(tk=='s')eff=p?'p':'i';snd(p?180:520,.15);
+show('page',pageArt(ch,w?1:0),`${w?`<p class="cap y">${TALK[ch].e}</p>`:''}<p class="bb l up">${tq[p?1:3]}</p><p class="bb d">${tq[p?2:4]}</p><div class="ft">${tk=='s'?`<p>${p?'L\'hai punto: sbaglia di più, ma tira più forte.':'L\'hai spiazzato: parti con una tacca di super.'}</p>${bt('gioca','Gioca','p')}`:w?(story?`<p>${recr(ch).n} entra in squadra.</p>${bt(SV.offer?'premio':'menu',SV.offer?'Scegli il premio':'Menu','p')}`:bt('menu','Menu')+bt('rigioca','Rigioca','p')):`<p>${r.t}.</p>${bt('menu','Menu')}${bt('rigioca','Riprova','p')}`}</div>`)}
 function squadra(){show('menu',menuArt(),`<div class="bx"><h2>Squadra</h2><div class="al">${PLS.map((_,i)=>{const p=mate(i),n=avail(i).length;return bt('sq'+i,`${p.n}${n>1?' ⇄':''}<small>${RUOLI[i]}. ${p.d}</small>`,p.rv!==undefined?'p':'')}).join('')}</div><p>Tocca per cambiare. I rivali battuti entrano in squadra.</p><div class="rw">${bt('albi','Agli albi','p')}${bt('menu','Menu')}</div></div>`)}
 let bk=0;function intro(i,k=0){mode='st';ch=i;bk=k;const r=RV[i],T=TALK[i].b,end=k>=T.length-1,f=w=>{for(let n=k;n>=0;n--)if(T[n][0]==w)return T[n].slice(2)},l=f('h'),d=f('r'),now=T[k][0];
-show('page',pageArt(i,0),`<p class="cap y">${r.c}</p>${l?`<p class="bb l ${now=='h'?'':'old'}">${l}</p>`:''}${d?`<p class="bb d ${now=='r'?'':'old'}">${d}</p>`:''}<div class="ft">${end?`<p>${r.t}. Si arriva a ${r.to||7}.</p>`:''}${bt('menu','Menu')}${end?bt('gioca','Gioca','p'):bt('gioca','Salta')+bt('avanti','Avanti','p')}</div>`)}
+show('page',pageArt(i,0),`<p class="cap y">${r.c}</p>${l?`<p class="bb l ${now=='h'?'':'old'}">${l}</p>`:''}${d?`<p class="bb d ${now=='r'?'':'old'}">${d}</p>`:''}<div class="ft">${bt('menu','Menu')}${SV.mid&&SV.mid.ch==i?bt('gioca','Riprendi','p'):bt('salta','Salta')+bt(end?'sfida':'avanti','Avanti','p')}</div>`)}
 const gift=()=>`<div class="bx"><h2>Scegli un premio</h2><p>Resta per tutta la storia.</p><div class="al">${SV.offer.map(k=>UP[k]?bt('dono-'+k,UP[k][0]+(up(k)?' 2':'')+`<small>${UP[k][1]}</small>`):'').join('')}</div></div>`;
-function result(){const w=score[0]>score[1],r=RV[ch],T=TALK[ch],s=score.join(' a '),story=mode=='st'&&w;
-show('page',pageArt(ch,w?1:0),`<p class="cap ${w?'y':''}">${w?'Vinto':'Perso'} ${s}.${w?' '+T.e:''}</p><p class="bb d">${w?r.w:T.l}</p>${w?'':`<p class="bb l">${draw1('sc',SCUSE)}</p>`}<div class="ft">${w?(story?`<p>${recr(ch).n} entra in squadra.</p>`:''):`<p>${r.t}.</p>`}${story?bt(SV.offer?'premio':'menu',SV.offer?'Scegli il premio':'Menu','p'):bt('menu','Menu')+bt('rigioca',w?'Rigioca':'Riprova','p')}</div>`)}
+function result(){parla(ch,score[0]>score[1]?'w':'l')}
 function trEnd(){mode='';show('page',pageArt(0,1),`<p class="cap y">Allenamento finito. Il diploma è in stampa da tre anni.</p><p class="bb l">Adesso si gioca.</p><p class="bb d">Io ero qui per il corso di yoga.</p><div class="ft">${bt('menu','Menu')}${bt('storia','Vai alla storia','p')}</div>`)}
 function pause(){if(!['play','panel','point','card','trw'].includes(st))return;back=st;const s=seg,m=msg.hidden;show('pause',null,`<div class="bx" style="inset:12% 22%"><h2>Pausa</h2><p>${draw1('pa',PAUSA)}</p>${bt('riprendi','Riprendi','p')}${bt('ricomincia',mode=='tr'?'Ricomincia allenamento':'Ricomincia partita')}${bt('menu','Menu')}</div>`);seg=s;pause.m=m}
 let qk=0;const ACT={menu,dati(){dati()},copia,carica,albi,squadra,mangio(){mangia(1)},nograzie(){mangia(0)},storia(){SV.offer?(st='menu',ACT.premio()):SV.ch>0||SV.mid?albi():intro(0)},premio(){show('page',menuArt(),gift())},
-veloce(){qk=rnd(Math.max(6,Math.min(RV.length,SV.ch)));mode='qk';ch=qk;match('qk',qk)},allena:train,livello(){SV.lv=(SV.lv+1)%3;save();menu()},suono(){SV.snd=SV.snd?0:1;save();menu()},
+veloce(){qk=rnd(Math.max(6,Math.min(RV.length,SV.ch)));mode='qk';parla(qk,'s')},allena:train,livello(){SV.lv=(SV.lv+1)%3;save();menu()},suono(){SV.snd=SV.snd?0:1;save();menu()},
 nuova(){show('menu',menuArt(),`<div class="bx"><h2>Ricominciare la storia?</h2><p>Perdi albi vinti e premi.</p><div class="rw">${bt('nuovasi','SVì, ricomincia')}${bt('storia','No','p')}</div></div>`)},avanti(){intro(ch,bk+1)},ungag,nuovasi(){SV.ch=0;SV.up={};SV.sq=[0,0,0,0,0,0];SV.offer=null;SV.mid=null;save();intro(0)},
-gioca(){match(mode,ch)},rigioca(){match(mode,ch)},riprendi(){ui.innerHTML='';st=back;ctl(1);msg.hidden=pause.m},ricomincia(){if(mode=='tr')return train();if(mode=='st'){SV.mid=null;save()}match(mode,ch)}};
+gioca(){match(mode,ch)},rigioca(){parla(ch,'s')},sfida(){parla(ch,'s')},salta(){eff='';match(mode,ch)},ris1(){risp(1)},ris2(){risp(2)},riprendi(){ui.innerHTML='';st=back;ctl(1);msg.hidden=pause.m},ricomincia(){if(mode=='tr')return train();if(mode=='st'){SV.mid=null;save()}match(mode,ch)}};
 ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();snd(330,.06,.06);const a=b.dataset.a;if(/^sq\d/.test(a)){const i=+a[2],v=avail(i);SV.sq[i]=v[(v.indexOf(who1(i))+1)%v.length];save();squadra()}else if(/^albo\d/.test(a))intro(+a.slice(4));else if(a.startsWith('dono-')){const k=a.slice(5);SV.up[k]=up(k)+1;SV.offer=null;save();albi()}else ACT[a]()});
 pz.addEventListener('click',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 let lt=0;function loop(n){const d=Math.min(.05,(n-lt)/1000||0);lt=n;requestAnimationFrame(loop);if(!window.hold)tick(d)}
