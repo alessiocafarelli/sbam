@@ -19,3 +19,6 @@ Pallavolo a fumetti, 12 albi. Funziona anche senza internet.
 ## Salvataggio
 
 Resta sul dispositivo. Per spostarlo: menu, Salvataggio, Copia il mio codice. Nell'altra copia: incolla e premi Carica.
+
+## Siti permessi
+`index.html` ha una Content-Security-Policy: girano solo i suoi script (riconosciuti dall'impronta) e si contattano solo i siti elencati. Dopo ogni modifica agli script dentro `index.html` lanciare `python3 csp.py`, altrimenti l'app resta bianca. I siti permessi sono in `csp.py`.
